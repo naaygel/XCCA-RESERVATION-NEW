@@ -1,4 +1,4 @@
-const API_URL = "https://xcca-reservation-new.onrender.com/api";
+const API_URL = "https://xcca-backend.onrender.com/api";
 
 let currentUser = JSON.parse(sessionStorage.getItem("currentUser")) || null;
 
