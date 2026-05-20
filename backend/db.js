@@ -1,26 +1,15 @@
-const sql = require("mssql");
+const { Pool } = require("pg");
 require("dotenv").config();
 
-const dbConfig = {
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  server: process.env.DB_SERVER,
-  database: process.env.DB_NAME,
-  options: {
-    encrypt: true,
-    trustServerCertificate: false
-  }
-};
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.NODE_ENV === "production"
+    ? { rejectUnauthorized: false }
+    : false
+});
 
-const poolPromise = new sql.ConnectionPool(dbConfig)
-  .connect()
-  .then(pool => {
-    console.log("Connected to Azure SQL Database");
-    return pool;
-  })
+pool.connect()
+  .then(() => console.log("Connected to PostgreSQL Database"))
   .catch(err => console.error("Database connection failed:", err));
 
-module.exports = {
-  sql,
-  poolPromise
-};
+module.exports = pool;
